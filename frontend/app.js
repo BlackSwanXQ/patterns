@@ -13,7 +13,7 @@ const decoratorDefs = [
     {type: 'envelope', label: 'Затухание', icon: '📉'},
     {type: 'quantize', label: 'Квантование', icon: '🔢'},
     {type: 'clip', label: 'Ограничение ±1.5', icon: '✂️'},
-    {type: 'rectify', label: 'Выпрямление |s|', icon: '⑊'},
+    {type: 'rectify', label: 'Выпрямление |s|', icon: '-'},
     {type: 'shift', label: 'Сдвиг +1', icon: '↕️'},
     {type: 'noise', label: 'Шум', icon: '∼'},
 ];
@@ -196,30 +196,30 @@ function renderPlot(data) {
     });
 }
 
-function renderLocalPlot() {
-    // Заглушка если бэкенд не запущен
-    const tMin = -3, tMax = 3, points = 300;
-    const t = Array.from({length: points}, (_, i) => tMin + (i / (points - 1)) * (tMax - tMin));
-
-    let signal = (x) => Math.sin(2*Math.PI*x) + 0.5*Math.sin(6*Math.PI*x) + 0.3*Math.sin(10*Math.PI*x);
-
-    const traces = [{
-        x: t, y: t.map(signal),
-        name: 'Исходный (без бэкенда)',
-        line: {dash: 'dot', width: 1.5, color: '#888'}
-    }];
-
-    Plotly.newPlot('plot', traces, {
-        title: {text: '⚠️ Бэкенд недоступен — локальный рендеринг', font: {color: '#f39c12'}},
-        paper_bgcolor: '#1a1a2e',
-        plot_bgcolor: '#1a1a2e',
-        xaxis: {gridcolor: '#2a2a4a'},
-        yaxis: {gridcolor: '#2a2a4a', range: [-3.5, 3.5]}
-    }, {responsive: true});
-
-    document.getElementById('decoratorCount').textContent = '—';
-    document.getElementById('maxAmplitude').textContent = '—';
-}
+//function renderLocalPlot() {
+//    // Заглушка если бэкенд не запущен
+//    const tMin = -3, tMax = 3, points = 300;
+//    const t = Array.from({length: points}, (_, i) => tMin + (i / (points - 1)) * (tMax - tMin));
+//
+//    let signal = (x) => Math.sin(2*Math.PI*x) + 0.5*Math.sin(6*Math.PI*x) + 0.3*Math.sin(10*Math.PI*x);
+//
+//    const traces = [{
+//        x: t, y: t.map(signal),
+//        name: 'Исходный (без бэкенда)',
+//        line: {dash: 'dot', width: 1.5, color: '#888'}
+//    }];
+//
+//    Plotly.newPlot('plot', traces, {
+//        title: {text: '⚠️ Бэкенд недоступен — локальный рендеринг', font: {color: '#f39c12'}},
+//        paper_bgcolor: '#1a1a2e',
+//        plot_bgcolor: '#1a1a2e',
+//        xaxis: {gridcolor: '#2a2a4a'},
+//        yaxis: {gridcolor: '#2a2a4a', range: [-3.5, 3.5]}
+//    }, {responsive: true});
+//
+//    document.getElementById('decoratorCount').textContent = '—';
+//    document.getElementById('maxAmplitude').textContent = '—';
+//}
 
 function updateStats(data) {
     document.getElementById('decoratorCount').textContent = data.decoratorCount;

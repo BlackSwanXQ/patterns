@@ -32,9 +32,13 @@ body {
     flex-direction: column;
     gap: 20px;
 }
+
 .sidebar h2 { color: var(--accent); font-size: 18px; margin-bottom: 5px; }
+
 .sidebar h3 { color: #aaa; font-size: 14px; margin: 10px 0 8px; }
+
 #signalSelector { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
 #signalSelector button, .decorator-btn {
     padding: 10px;
     background: var(--bg);
@@ -47,6 +51,7 @@ body {
     width: 100%;
     text-align: left;
 }
+
 #signalSelector button:hover, .decorator-btn:hover {
     border-color: var(--accent);
     transform: translateX(3px);

@@ -25,7 +25,8 @@ public class BaseSignals {
         return new SignalFunction() {
             @Override
             public double evaluate(double t) {
-                return Math.signum(Math.sin(2 * Math.PI * t));
+//                return Math.signum(Math.sin(2 * Math.PI * t));
+                return t*t;
             }
             @Override
             public String getName() { return "square"; }
