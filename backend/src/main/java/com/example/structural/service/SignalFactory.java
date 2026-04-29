@@ -48,6 +48,8 @@ public class SignalFactory {
                     getDoubleParam(config, "value", 1.0));
             case "noise" -> new NoiseDecorator(signal,
                     getDoubleParam(config, "amplitude", 0.3));
+            case "derivative" -> new DerivativeDecorator(signal);
+            case "integral" -> new IntegralDecorator(signal);
             default -> throw new IllegalArgumentException("Unknown decorator: " + type);
         };
     }

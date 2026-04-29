@@ -16,6 +16,8 @@ const decoratorDefs = [
     {type: 'rectify', label: 'Выпрямление |s|', icon: '-'},
     {type: 'shift', label: 'Сдвиг +1', icon: '↕️'},
     {type: 'noise', label: 'Шум', icon: '∼'},
+    {type: 'derivative', label: 'Производная', icon: "📐"},
+    {type: 'integral', label: 'Интеграл', icon: "∫"},
 ];
 
 // ============================================

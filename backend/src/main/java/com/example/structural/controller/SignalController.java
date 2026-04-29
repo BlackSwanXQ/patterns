@@ -31,8 +31,13 @@ public class SignalController {
 
         // Генерируем точки t
         double[] t = new double[points];
-        for (int i = 0; i < points; i++) {
-            t[i] = tMin + (i / (double)(points - 1)) * (tMax - tMin);
+        if (points == 1) {
+            t[0] = tMin;
+        } else {
+            double step = (tMax - tMin) / (points - 1);
+            for (int i = 0; i < points; i++) {
+                t[i] = tMin + i * step;
+            }
         }
 
         List<PlotData> plots = new ArrayList<>();
